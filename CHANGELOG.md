@@ -13,6 +13,8 @@ See [`docs/versioning.md`](docs/versioning.md) for what the numbers mean and
 
 Use this section for changes that are merged but not released yet.
 
+## v10.5-1 - 2026-12-01
+
 Bot API 10.5: a bot changes its own settings without BotFather, and `getMe`
 answers with all of them, extra usernames included. A bot built on `tg` with
 10.5 needs this server for both; nothing a 10.4 bot does changes.
