@@ -10,10 +10,10 @@
 # ends up empty.
 ARG ALPINE_VERSION=3.24
 # Upstream commit. Bump deliberately, together with EXPECTED_BOT_API.
-ARG BOT_API_COMMIT=7232881b39dfcd048a0d569f1983c5184249ee05
+ARG BOT_API_COMMIT=5df614c91dab8662cfbb24a501ec89949fdcfebb
 # Bot API version that commit declares. The build fails if the two disagree,
 # so an unnoticed bump cannot ship under the old version number.
-ARG EXPECTED_BOT_API=10.4
+ARG EXPECTED_BOT_API=10.5
 # TDLib compilation is memory-hungry: roughly 1.5-2 GB per job. Four fits a
 # 16 GB runner; lower it on a smaller machine.
 ARG BUILD_JOBS=4
@@ -53,7 +53,7 @@ ARG EXPECTED_BOT_API
 # inspect command; drop the freshlab one once no old image is in use.
 LABEL org.opencontainers.image.title="telegram-bot-api" \
       org.opencontainers.image.description="Telegram Bot API server built from pinned tdlib sources" \
-      org.opencontainers.image.source="https://github.com/FreshLabDev/telegram-bot-api" \
+      org.opencontainers.image.source="https://github.com/asterfield-dev/telegram-bot-api" \
       org.opencontainers.image.licenses="BSL-1.0" \
       org.opencontainers.image.version="${EXPECTED_BOT_API}" \
       org.asterfield.upstream.commit="${BOT_API_COMMIT}" \

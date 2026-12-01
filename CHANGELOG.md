@@ -13,6 +13,33 @@ See [`docs/versioning.md`](docs/versioning.md) for what the numbers mean and
 
 Use this section for changes that are merged but not released yet.
 
+## v10.5-1 - 2026-12-01
+
+Bot API 10.5: a bot changes its own settings without BotFather, and `getMe`
+answers with all of them, extra usernames included. A bot built on `tg` with
+10.5 needs this server for both; nothing a 10.4 bot does changes.
+
+### Changed
+
+- Built from `tdlib/telegram-bot-api@5df614c` (2026-11-21), td submodule
+  `f10611e` (TDLib 1.8.71), up from `7232881` and 10.4. Upstream changed no
+  command-line option or environment variable, so `entrypoint.sh` and the
+  deployment stay as they are.
+- New in the server: `setMySettings` (inline mode and its placeholder,
+  privacy mode, joining groups, topics in private chats, how a press of the
+  bot's own buttons arrives, and more), and `getMe` returning every setting,
+  including `active_usernames`, `inline_query_placeholder`,
+  `needs_inline_query_location` and `has_topic_sidebar`.
+  `WriteAccessAllowed` names the `inviter`, an expandable blockquote carries
+  its `blocks`, and the `draft_id` of a stopped generation is now a number,
+  not a string. Upstream also fixed how a draft id is stored.
+- `deploy/probe.sh` asks for `setMySettings` too, so a probe tells a 10.5
+  server from a 10.4 one. With an empty body it has nothing to change.
+- **Images are published as `ghcr.io/asterfield-dev/telegram-bot-api`.** The
+  GitHub organization FreshLabDev is now asterfield-dev, and GitHub Container
+  Registry does not redirect the old name: `ghcr.io/freshlabdev/...` answers
+  403. Every earlier digest is there under the new path too.
+
 ## v10.4-1 - 2026-11-09
 
 Bot API 10.4: widgets in messages and ephemeral replies to a button press.
@@ -55,7 +82,7 @@ First Asterfield build. Bot API 10.3.
 - `TELEGRAM_FILES_DIR` support (Bot API 10.3). Media can now live outside the
   working directory, which is what lets a bot be given its own media directory
   without any `td.binlog` — its own or another bot's — coming along with it.
-- Published to `ghcr.io/freshlabdev/telegram-bot-api`, no `latest` tag:
+- Published to `ghcr.io/asterfield-dev/telegram-bot-api`, no `latest` tag:
   deployments pin a digest.
 - The deployment sets `TELEGRAM_VERBOSITY=1`, so the server at least reports
   its own errors; its default of 0 is FATAL-only and says nothing even when

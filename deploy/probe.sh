@@ -12,6 +12,7 @@
 # An existing method rejects an empty body on its parameters; a missing one
 # answers "method not found". Every method asked for here must therefore be one
 # that cannot act on an empty body -- never getMe, deleteWebhook or logOut.
+# setMySettings qualifies: an empty body is an empty list of settings.
 #
 # Exit status is 0 only when every method asked for is present.
 set -euo pipefail
@@ -21,7 +22,7 @@ BASE="${1:-http://telegram-bot-api-next:8081}"
 shift || true
 METHODS=("$@")
 if [ ${#METHODS[@]} -eq 0 ]; then
-  METHODS=(sendMessage sendPhoto sendRichMessage editMessageText editEphemeralMessageText deleteEphemeralMessage answerCallbackQuery answerInlineQuery getFile sendWidget answerWidgetQuery)
+  METHODS=(sendMessage sendPhoto sendRichMessage editMessageText editEphemeralMessageText deleteEphemeralMessage answerCallbackQuery answerInlineQuery getFile sendWidget answerWidgetQuery setMySettings)
 fi
 
 TOKEN="$(grep -E '^PROBE_BOT_TOKEN=' "$STACK/.env" | cut -d= -f2-)"

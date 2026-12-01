@@ -145,6 +145,7 @@ ever be true of either.
 v10.3-1    first build of the Bot API 10.3 server
 v10.3-2    same Bot API version, something in this repository changed
 v10.4-1    the pin moved to Bot API 10.4
+v10.5-1    the pin moved to Bot API 10.5
 ```
 
 The reason is that the server's version is Telegram's, not ours. `EXPECTED_BOT_API`

@@ -3,7 +3,7 @@
 <p align="center"><strong>The Telegram Bot API server, built by us from pinned sources.</strong><br/>One container holds the tokens of every bot on the host and sees all of their messages. This is where what goes into it is decided.</p>
 
 <p align="center">
-  <a href="https://core.telegram.org/bots/api"><img src="https://img.shields.io/badge/bot%20api-10.4-26A5E4?style=for-the-badge&labelColor=0f172a" alt="Bot API 10.4"></a>
+  <a href="https://core.telegram.org/bots/api"><img src="https://img.shields.io/badge/bot%20api-10.5-26A5E4?style=for-the-badge&labelColor=0f172a" alt="Bot API 10.5"></a>
   <a href="Dockerfile"><img src="https://img.shields.io/badge/base-alpine%203.24-0D597F?style=for-the-badge&logo=alpinelinux&logoColor=white&labelColor=0f172a" alt="alpine"></a>
   <a href="NOTICE"><img src="https://img.shields.io/badge/upstream-BSL--1.0-334155?style=for-the-badge&labelColor=0f172a" alt="upstream license"></a>
 </p>
@@ -50,7 +50,7 @@ moving a bot means `logOut` on the server it leaves, which is a one-way step.
 Telegram's version is the server's; `v<bot api>-<build>` is this repository's,
 because what is packaged around that server -- base image, entrypoint, labels,
 the pinned upstream commit within one Bot API version -- changes on its own
-schedule. `:10.4` moves on every rebuild and `:commit-<sha>` names the upstream
+schedule. `:10.5` moves on every rebuild and `:commit-<sha>` names the upstream
 commit, so neither is a thing to roll back to. A release names one digest that
 was built and verified, and does not rebuild it. See
 [`docs/versioning.md`](docs/versioning.md).
@@ -67,14 +67,14 @@ docker exec <container> telegram-bot-api --version   # writes to stderr
 
 A bot can also ask the running server directly, which is the answer that
 actually matters: whether it implements the methods that bot needs. See
-`Client.Preflight` in [FreshLabDev/tg](https://github.com/FreshLabDev/tg).
+`Client.Preflight` in [asterfield-dev/tg](https://github.com/asterfield-dev/tg).
 
 ## What is pinned
 
 ```
-tdlib/telegram-bot-api  7232881b39dfcd048a0d569f1983c5184249ee05   2026-11-09
-  └─ td (submodule)     c8828d50f5eac2fc7089ce1089d7ce9095c61b5e
-Bot API                 10.4
+tdlib/telegram-bot-api  5df614c91dab8662cfbb24a501ec89949fdcfebb   2026-11-21
+  └─ td (submodule)     f10611ee1f03f91ddae8185483a1ccfd3d664668
+Bot API                 10.5
 ```
 
 Both live in `Dockerfile` as build arguments. Changing `BOT_API_COMMIT`
@@ -91,7 +91,7 @@ docker run --rm \
   -e TELEGRAM_API_ID -e TELEGRAM_API_HASH \
   -e TELEGRAM_LOCAL=1 \
   -v ./data:/var/lib/telegram-bot-api \
-  ghcr.io/freshlabdev/telegram-bot-api@sha256:...
+  ghcr.io/asterfield-dev/telegram-bot-api@sha256:...
 ```
 
 | Variable | Default | What it does |
